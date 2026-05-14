@@ -1,5 +1,10 @@
 import { google } from 'googleapis';
 
+// helper to escape Drive query string values
+function escapeDriveQuery(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
 export const driveTools = [
   {
     name: 'drive_list_files',
@@ -105,8 +110,8 @@ export async function handleDriveTool(
     switch (name) {
       case 'drive_list_files': {
         const parts: string[] = ['trashed = false'];
-        if (args.folderId) parts.push(`'${args.folderId}' in parents`);
-        if (args.mimeType) parts.push(`mimeType = '${args.mimeType}'`);
+        if (args.folderId) parts.push(`'${escapeDriveQuery(args.folderId)}' in parents`);
+        if (args.mimeType) parts.push(`mimeType = '${escapeDriveQuery(args.mimeType)}'`);
         const res = await drive.files.list({
           q: parts.join(' and '),
           pageSize: args.pageSize ?? 20,
@@ -118,7 +123,7 @@ export async function handleDriveTool(
 
       case 'drive_search_files': {
         const res = await drive.files.list({
-          q: `name contains '${args.query}' and trashed = false`,
+          q: `name contains '${escapeDriveQuery(args.query)}' and trashed = false`,
           pageSize: args.pageSize ?? 20,
           fields: 'files(id, name, mimeType, modifiedTime)',
         });

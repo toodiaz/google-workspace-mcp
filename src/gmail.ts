@@ -6,8 +6,8 @@ function createRawMessage(to: string, subject: string, body: string, cc?: string
     `Subject: ${subject}`,
     ...(cc ? [`Cc: ${cc}`] : []),
     ...(bcc ? [`Bcc: ${bcc}`] : []),
-    'Content-Type: text/plain; charset=utf-8',
     'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
     '',
     body,
   ];

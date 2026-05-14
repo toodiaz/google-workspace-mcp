@@ -186,7 +186,7 @@ export async function handleDocsTool(
           { responseType: 'arraybuffer' }
         );
         const base64 = Buffer.from(res.data as ArrayBuffer).toString('base64');
-        return { content: [{ type: 'text', text: `Exported as base64 (${args.format}): ${base64.substring(0, 100)}...` }] };
+        return { content: [{ type: 'text', text: base64 }] };
       }
 
       default:

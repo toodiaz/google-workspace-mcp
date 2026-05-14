@@ -12,7 +12,7 @@ vi.mock('googleapis', () => ({
   google: {
     auth: {
       GoogleAuth: vi.fn().mockImplementation(() => ({
-        getClient: vi.fn().mockResolvedValue({ type: 'service_account' }),
+        type: 'google_auth_instance',
       })),
       fromJSON: vi.fn().mockReturnValue({ type: 'authorized_user' }),
     },
@@ -48,7 +48,7 @@ describe('getAuthClient', () => {
     process.env.GOOGLE_SERVICE_ACCOUNT_KEY = JSON.stringify({ type: 'service_account', project_id: 'test' });
     const { getAuthClient } = await import('../src/auth');
     const client = await getAuthClient();
-    expect(client).toEqual({ type: 'service_account' });
+    expect(client).toEqual({ type: 'google_auth_instance' });
   });
 
   it('uses OAuth2 from saved token when token file exists', async () => {

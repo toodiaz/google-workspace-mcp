@@ -21,11 +21,10 @@ export async function getAuthClient(): Promise<any> {
   if (saKey) {
     // Service Account: env var is either a file path (.json) or raw JSON string
     const isFilePath = saKey.trim().endsWith('.json') && !saKey.trim().startsWith('{');
-    const auth = new google.auth.GoogleAuth({
+    return new google.auth.GoogleAuth({
       ...(isFilePath ? { keyFile: saKey } : { credentials: JSON.parse(saKey) }),
       scopes: SCOPES,
     });
-    return auth.getClient();
   }
 
   // OAuth2: use saved token if it exists
@@ -38,7 +37,7 @@ export async function getAuthClient(): Promise<any> {
   const client = await authenticate({ scopes: SCOPES, keyfilePath: CREDENTIALS_PATH });
 
   // Save token for next runs
-  if (client.credentials) {
+  if (client.credentials && client.credentials.refresh_token) {
     const creds = JSON.parse(fs.readFileSync(CREDENTIALS_PATH, 'utf8'));
     const key = creds.installed || creds.web;
     const payload = JSON.stringify({
